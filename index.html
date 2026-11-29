@@ -2,8 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <!-- viewport-fit=cover: the app draws its own safe areas on iPhone (notch, home bar). -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Scale locked at 1: Safari must not zoom in on a text box or out to fit the tutorial overlay.
+         viewport-fit=cover: the app draws its own safe areas on iPhone (notch, home bar). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover" />
     <!-- "Add to Home Screen" on iPhone opens it full screen, like an app (same as the hi-fi). -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -14,13 +15,19 @@
     <title>SilverScroll</title>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
-      html,
-      body {
+      /* The app is one fixed, phone-sized screen. Anything drawn past its edges (the tutorial's dimmed
+         surround is a very large box) is clipped here, so the phone browser never zooms out to fit it. */
+      html {
         height: 100%;
+        overflow: hidden;
         background: #ffffff;
       }
       body {
+        position: fixed;
+        inset: 0;
+        margin: 0;
         overflow: hidden;
+        background: #ffffff;
         /* No rubber-band bounce or pull-to-refresh behind the app on phones. */
         overscroll-behavior: none;
         -webkit-text-size-adjust: 100%;
@@ -29,6 +36,7 @@
         display: flex;
         height: 100%;
         flex: 1;
+        overflow: hidden;
       }
     </style>
   <meta name="description" content="SilverScroll: Elderly Mode with Silver, your helper (50.006 Group 6 test build).">
@@ -37,6 +45,6 @@
   <body>
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <div id="root"></div>
-  <script src="/silverscroll-web/_expo/static/js/web/index-db5ccfb97aa6db0a93596bcfbf4748ff.js" defer></script>
+  <script src="/silverscroll-web/_expo/static/js/web/index-216cb1bd93c6880339204e338388361e.js" defer></script>
 </body>
 </html>
