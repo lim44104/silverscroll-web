@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>SilverScroll study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../study/study.css">
+</head>
+<body>
+<!-- Study version A. Text lives in ../study/study.js -->
+<main class="layout">
+  <header class="mbar">
+    <span class="t" id="mbar-title">Task</span>
+    <button class="btn" type="button" id="sheet-toggle" aria-controls="panel" aria-expanded="true">Hide task</button>
+  </header>
+  <section class="phone-col" aria-label="The app">
+    <div class="phone-box" id="phone-box">
+      <div class="phone" id="phone">
+        <iframe id="app" title="SilverScroll app" allow="microphone; autoplay; clipboard-write"></iframe>
+        <div class="phone-placeholder"><b>The app opens here</b>Read the introduction, then press Start.</div>
+      </div>
+    </div>
+  </section>
+  <section class="panel-col" id="panel" aria-label="Instructions">
+    <div class="progress" id="progress"></div>
+    <article class="card" id="card" aria-live="polite"></article>
+  </section>
+</main>
+<script>window.STUDY_VERSION = 'A';</script>
+<script src="../study/study.js"></script>
+</body>
+</html>

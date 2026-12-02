@@ -1,0 +1,121 @@
+/* SilverScroll study pages (/vera, /verb): app in a phone frame + task card beside it.
+   Phones: app full screen, task card slides down from a bar at the top. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: #ECE7DC;
+  color: #1C2B27;
+  font-family: 'Atkinson Hyperlegible', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+button { font-family: inherit; }
+.btn:focus-visible { outline: 3px solid #E0A945; outline-offset: 2px; }
+
+/* ---------- desktop layout ---------- */
+.layout {
+  height: 100vh; height: 100dvh;
+  display: flex; align-items: center; justify-content: center;
+  gap: 40px; padding: 24px;
+}
+.phone-col { flex: none; }
+.phone-box { position: relative; } /* sized by JS = scaled phone */
+.phone {
+  position: absolute; left: 10px; top: 10px;
+  width: 390px; height: 844px;
+  border-radius: 44px; overflow: hidden; background: #FFFFFF;
+  box-shadow: 0 0 0 10px #1B1F24, 0 30px 60px rgba(20, 24, 30, .35);
+  transform-origin: 0 0;
+}
+.phone iframe { display: block; width: 100%; height: 100%; border: 0; }
+.phone-placeholder {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 40px; text-align: center; background: #F7F3EA; color: #4E5E59; font-size: 20px; line-height: 1.4;
+}
+.phone-placeholder b { color: #263D38; font-size: 26px; }
+body.app-on .phone-placeholder { display: none; }
+
+.panel-col {
+  flex: 0 1 560px; min-width: 340px; max-height: 100%;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.progress { display: flex; gap: 8px; }
+.progress span { flex: 1; height: 8px; border-radius: 4px; background: #D8CFBC; }
+.progress span.done { background: #2F6B5E; }
+.progress span.now { background: #263D38; }
+body.step-intro .progress, body.step-done .progress { visibility: hidden; }
+
+.card {
+  background: #FFFFFF; border: 2px solid #E7DCC4; border-radius: 26px;
+  padding: 26px 28px; overflow-y: auto; min-height: 0;
+  box-shadow: 0 10px 30px rgba(60, 50, 20, .08);
+}
+.eyebrow { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #2F6B5E; }
+.card h1 { margin: 6px 0 14px; font-size: 30px; line-height: 1.2; color: #1C2B27; }
+.card p { margin: 0 0 14px; font-size: 19px; line-height: 1.5; }
+.creds {
+  margin: 4px 0 16px; padding: 14px 18px; border: 2px dashed #C9B98F; border-radius: 16px; background: #FBF7EE;
+  font-size: 19px; line-height: 1.6;
+}
+.creds .k { display: inline-block; min-width: 100px; font-weight: 700; color: #5B4A1E; }
+.creds code { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 19px; color: #1C2B27; user-select: all; }
+.quote {
+  display: inline-block; margin: 0 0 16px; padding: 10px 16px; border-radius: 14px; background: #F0F2F5;
+  font-size: 20px; font-weight: 700;
+}
+.reminder {
+  margin: 6px 0 16px; padding: 14px 16px; border-left: 6px solid #E0A945; border-radius: 12px; background: #FFF6DF;
+  font-size: 18px; line-height: 1.45;
+}
+.reminder b { color: #5B4A1E; }
+.nav { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+.btn {
+  min-height: 56px; padding: 0 26px; border-radius: 999px; font-size: 19px; font-weight: 700; cursor: pointer;
+}
+.btn.primary { border: 0; background: #2F6B5E; color: #FFFFFF; box-shadow: 0 6px 16px rgba(47, 107, 94, .3); }
+.btn.primary:hover { background: #26594E; }
+.btn.ghost { border: 2px solid #2F6B5E; background: #FFFFFF; color: #2F6B5E; }
+.btn.ghost:hover { background: #F1F7F5; }
+
+/* top bar + toggle only exist on phones */
+.mbar { display: none; }
+.sheet-close { display: none; }
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  html, body { overflow: hidden; }
+  .layout { display: block; padding: 0; height: 100vh; height: 100dvh; position: relative; }
+
+  .mbar {
+    position: absolute; left: 0; right: 0; top: 0; height: 58px; z-index: 30;
+    display: flex; align-items: center; gap: 10px; padding: 0 10px 0 14px;
+    background: #263D38; color: #FFFFFF;
+  }
+  .mbar .t { flex: 1; min-width: 0; font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mbar .btn { min-height: 44px; padding: 0 16px; font-size: 16px; border: 2px solid #FFFFFF; background: transparent; color: #FFFFFF; }
+  body.step-intro .mbar, body.step-done .mbar { display: none; }
+
+  .phone-col { position: absolute; left: 0; right: 0; top: 58px; bottom: 0; }
+  .phone-box { width: 100% !important; height: 100% !important; }
+  .phone { position: absolute; inset: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; transform: none !important; }
+  .phone-placeholder { display: none; }
+  body.step-intro .phone-col, body.step-done .phone-col { visibility: hidden; }
+
+  /* task card = sheet over the app, under the bar */
+  .panel-col {
+    position: absolute; left: 0; right: 0; top: 58px; z-index: 20; max-height: calc(100% - 58px);
+    min-width: 0; padding: 12px 12px 16px; gap: 10px;
+    background: rgba(236, 231, 220, .98); box-shadow: 0 16px 30px rgba(0, 0, 0, .25);
+    transform: translateY(-110%); transition: transform .25s ease; visibility: hidden;
+  }
+  body.sheet-open .panel-col { transform: none; visibility: visible; }
+  /* intro and completion: the card is the whole screen */
+  body.step-intro .panel-col, body.step-done .panel-col {
+    top: 0; bottom: 0; max-height: none; transform: none; visibility: visible; box-shadow: none; padding: 14px; background: #ECE7DC;
+  }
+  .card { padding: 20px 18px; border-radius: 20px; }
+  .card h1 { font-size: 25px; }
+  .card p, .creds, .creds code { font-size: 18px; }
+  .nav .btn { flex: 1; padding: 0 14px; }
+  .sheet-close { display: block; width: 100%; margin-top: 10px; }
+  body.step-intro .sheet-close, body.step-done .sheet-close { display: none; }
+}
