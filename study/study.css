@@ -76,6 +76,19 @@ body.step-intro .progress, body.step-done .progress { visibility: hidden; }
 .btn.ghost { border: 2px solid #2F6B5E; background: #FFFFFF; color: #2F6B5E; }
 .btn.ghost:hover { background: #F1F7F5; }
 
+/* completion: jump back to a task, or restart */
+.done-more { margin-top: 26px; padding-top: 20px; border-top: 2px solid #EFE5CF; }
+.done-more h2 { margin: 0 0 6px; font-size: 21px; }
+.done-more p { font-size: 17px; color: #3F4F4A; }
+.task-jump { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.task-jump .btn { padding: 0 6px; font-size: 17px; }
+.btn.restart { width: 100%; margin-top: 16px; border-color: #A8B3AF; color: #3F4F4A; }
+.confirm { margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: #FDECE2; border: 2px solid #E8A98A; }
+.confirm p { margin: 0; color: #5C2A12; }
+.confirm .nav { margin-top: 12px; }
+.btn.primary.danger { background: #B83C0B; box-shadow: none; }
+.btn.primary.danger:hover { background: #9C320A; }
+
 /* top bar + toggle only exist on phones */
 .mbar { display: none; }
 .sheet-close { display: none; }
@@ -117,5 +130,6 @@ body.step-intro .progress, body.step-done .progress { visibility: hidden; }
   .card p, .creds, .creds code { font-size: 18px; }
   .nav .btn { flex: 1; padding: 0 14px; }
   .sheet-close { display: block; width: 100%; margin-top: 10px; }
+  .task-jump { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   body.step-intro .sheet-close, body.step-done .sheet-close { display: none; }
 }

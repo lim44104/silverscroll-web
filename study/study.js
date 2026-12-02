@@ -74,11 +74,24 @@
   var frame = $('app'), card = $('card'), prog = $('progress'), mtitle = $('mbar-title');
   var phone = $('phone'), box = $('phone-box');
 
+  var appLoaded = false;
   function appOn() {
-    if (frame.getAttribute('src')) return;
+    if (appLoaded) return;
+    appLoaded = true;
     frame.setAttribute('src', APP_URL);
     body.classList.add('app-on');
   }
+
+  // Restart: unload the app first (so it can't save again), wipe its data, back to the introduction.
+  function restart() {
+    frame.setAttribute('src', 'about:blank');
+    appLoaded = false;
+    body.classList.remove('app-on');
+    try { localStorage.removeItem(APP_KEY); } catch (e) {}
+    st = {}; confirmRestart = false;
+    go(0);
+  }
+  var confirmRestart = false;
 
   function start() {
     if (!st.started) {
@@ -90,6 +103,7 @@
   }
 
   function go(n) {
+    if (n !== LAST) confirmRestart = false;
     step = n; st.step = n; save(st);
     render();
     if (n >= 1 && n <= NTASKS) openSheet(true);
@@ -116,13 +130,36 @@
       nav.appendChild(button('ghost', 'Back', function () { go(step - 1); }));
       nav.appendChild(button('primary', step === NTASKS ? 'Finish' : 'Go to Task ' + (step + 1), function () { go(step + 1); }));
     } else {
-      nav.appendChild(button('ghost', 'Back to Task ' + NTASKS, function () { go(NTASKS); }));
-      if (FORM_URL) {
-        var a = button('primary', 'Back to the Google Form', function () { location.href = FORM_URL; });
-        nav.appendChild(a);
-      }
+      if (FORM_URL) nav.appendChild(button('primary', 'Back to the Google Form', function () { location.href = FORM_URL; }));
     }
     card.appendChild(nav);
+
+    if (step === LAST) {
+      // go back to any task (the app keeps what they did), or restart from zero
+      var more = document.createElement('div'); more.className = 'done-more';
+      more.innerHTML = '<h2>Want to try a task again?</h2><p>Go back to a task. Everything you did in the app stays as it is.</p>';
+      var row = document.createElement('div'); row.className = 'task-jump';
+      for (var t = 1; t <= NTASKS; t++) {
+        (function (n) {
+          var b = button('ghost', 'Task ' + n, function () { go(n); });
+          b.title = STEPS[n].title;
+          row.appendChild(b);
+        })(t);
+      }
+      more.appendChild(row);
+      if (!confirmRestart) {
+        more.appendChild(button('ghost restart', 'Restart the study', function () { confirmRestart = true; render(); }));
+      } else {
+        var c = document.createElement('div'); c.className = 'confirm'; c.setAttribute('role', 'alert');
+        c.innerHTML = '<p><b>Restart from the beginning?</b> This logs you out and clears everything you did in the app.</p>';
+        var cr = document.createElement('div'); cr.className = 'nav';
+        cr.appendChild(button('ghost', 'Cancel', function () { confirmRestart = false; render(); }));
+        cr.appendChild(button('primary danger', 'Yes, restart', restart));
+        c.appendChild(cr);
+        more.appendChild(c);
+      }
+      card.appendChild(more);
+    }
 
     // phones: "Hide task" under the card
     var hide = button('ghost sheet-close', 'Hide task and use the app', function () { openSheet(false); });
