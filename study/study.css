@@ -52,6 +52,10 @@ body.step-intro .progress, body.step-done .progress { visibility: hidden; }
 .eyebrow { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #2F6B5E; }
 .card h1 { margin: 6px 0 14px; font-size: 30px; line-height: 1.2; color: #1C2B27; }
 .card p { margin: 0 0 14px; font-size: 19px; line-height: 1.5; }
+.steps { margin: 0 0 14px; padding-left: 28px; font-size: 19px; line-height: 1.5; }
+.steps li { margin-bottom: 14px; padding-left: 4px; }
+.steps li::marker { font-weight: 700; }
+.steps .creds { margin-top: 10px; }
 .creds {
   margin: 4px 0 16px; padding: 14px 18px; border: 2px dashed #C9B98F; border-radius: 16px; background: #FBF7EE;
   font-size: 19px; line-height: 1.6;

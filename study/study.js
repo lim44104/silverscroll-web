@@ -24,15 +24,17 @@
     {
       eyebrow: 'Task 1', title: 'Log into your account', short: 'Log in',
       html:
-        '<p>Log into the application using the following account credentials:</p>' +
-        '<div class="creds"><div><span class="k">Email:</span> <code>meiling@mail.com</code></div><div><span class="k">Password:</span> <code>silverscroll</code></div></div>' +
-        (V === 'A'
-          ? '<p>When prompted to enable Silver Mode, click <b>“Not now”</b>.</p>'
-          : '<p>Enable Silver Mode when prompted and complete the tutorial.</p>') + rem
+        '<ol class="steps">' +
+          '<li><b>Log into</b> the application using the following account credentials:' +
+            '<div class="creds"><div><span class="k">Email:</span> <code>meiling@mail.com</code></div><div><span class="k">Password:</span> <code>silverscroll</code></div></div></li>' +
+          (V === 'A'
+            ? '<li>When prompted to enable Silver Mode, click <b>“Not now”</b>.</li>'
+            : '<li><b>Enable Silver Mode</b> when prompted and <b>complete the tutorial</b>.</li>') +
+        '</ol>' + rem
     },
     {
-      eyebrow: 'Task 2', title: 'Customise the application', short: 'Customise',
-      html: '<p>Navigate to the settings menu and customise the application’s settings according to your personal preferences.</p>' + rem
+      eyebrow: 'Task 2', title: 'Customize the application', short: 'Customize',
+      html: '<p>Navigate to the settings menu and customize the application’s settings according to your personal preferences.</p>' + rem
     },
     {
       eyebrow: 'Task 3', title: 'Like a post', short: 'Like a post',
@@ -41,13 +43,16 @@
     {
       eyebrow: 'Task 4', title: 'Share a post', short: 'Share a post',
       html:
-        '<p>Scroll through the social media feed and locate a post by <b>“Purrfect Paws”</b>, and another post by <b>“SG Daily Updates”</b>.</p>' +
-        '<p>Share both posts with the family group chat named <b>“Wong Family”</b>.</p>' + rem
+        '<p>Scroll through the social media feed.</p>' +
+        '<ol class="steps">' +
+          '<li>Scroll to a post by <b>“Purrfect Paws”</b>.<br><b>Share this post</b> with the family group chat named <b>“Wong Family”</b>.</li>' +
+          '<li>Scroll to another post by <b>“SG Daily Updates”</b>.<br><b>Share this post</b> with the family group chat named <b>“Wong Family”</b> as well.</li>' +
+        '</ol>' + rem
     },
     {
       eyebrow: 'Task 5', title: 'Comment on a post', short: 'Comment',
       html:
-        '<p>Scroll through the social media feed to locate the birthday post by <b>“Tan Ah Hua”</b>.</p>' +
+        '<p>Scroll through the social media feed to the birthday post by <b>“Tan Ah Hua”</b>.</p>' +
         '<p>Leave the following comment on her post:</p><div class="quote">“Happy birthday”</div>' + rem
     },
     {
